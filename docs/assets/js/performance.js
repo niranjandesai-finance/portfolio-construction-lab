@@ -5,7 +5,7 @@
  * policy benchmark with Carino multi-period linking.
  * ------------------------------------------------------------------- */
 
-const EFFECT_COLORS = { allocation: INK.primary, selection: '#9085e9', interaction: INK.muted };
+const EFFECT_COLORS = { allocation: INK.primary, selection: '#6244ad', interaction: INK.muted };
 
 /**
  * Daily returns of a portfolio rebalanced to target weights at the first

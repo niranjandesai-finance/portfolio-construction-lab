@@ -5,7 +5,7 @@
  * optimal complete portfolio.
  * ------------------------------------------------------------------- */
 
-const CAL_COLOR = '#9085e9';          // categorical slot 7 (violet) — not used by any sleeve
+const CAL_COLOR = '#6244ad';          // categorical slot 7 (violet) — not used by any sleeve
 const FRONTIER_COLOR = INK.secondary;
 
 /** Draws short direct labels next to points flagged with `labelText`. */

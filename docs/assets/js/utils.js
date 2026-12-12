@@ -7,20 +7,19 @@
 
 const TRADING_DAYS = 252;
 
-/* ---------------- Palette (validated dark categorical slots 1–5) ---------------- */
-// Checked with the dataviz validator against surface #0f131c: all checks pass
-// (worst adjacent CVD ΔE 8.4, normal-vision ΔE 19.3, all ≥ 3:1 contrast).
+/* ---------------- Palette (light categorical slots 1–5) ---------------- */
+// Series hues are separate from the interface and status tokens.
 const SERIES_COLORS = {
-  IN_EQ: '#3987e5',
-  IN_GOLD: '#d95926',
-  IN_DEBT: '#199e70',
-  GL_EQ: '#c98500',
-  GL_BOND: '#d55181',
-  CASH: '#6b7a8f',
+  IN_EQ: '#225db4',
+  IN_GOLD: '#b15013',
+  IN_DEBT: '#007684',
+  GL_EQ: '#7351b0',
+  GL_BOND: '#ad3874',
+  CASH: '#556568',
 };
-const INK = { primary: '#e6edf7', secondary: '#9fb0c3', muted: '#6b7a8f', grid: 'rgba(255,255,255,0.06)', surface: '#0f131c' };
-const STATUS = { good: '#0ca30c', warning: '#fab219', serious: '#ec835a', critical: '#d03b3b' };
-const ROLE = { client: '#e6edf7', benchmark: '#9fb0c3', policy: '#6b7a8f' };
+const INK = { primary: '#192e30', secondary: '#425557', muted: '#556568', grid: 'rgba(39,64,59,0.06)', surface: '#ffffff' };
+const STATUS = { good: '#00653a', warning: '#844a00', serious: '#9c3e0e', critical: '#ae253a' };
+const ROLE = { client: '#192e30', benchmark: '#425557', policy: '#556568' };
 
 /* ---------------- PRNG ---------------- */
 function makeRng(seed) {
@@ -221,12 +220,12 @@ const $ = (id) => document.getElementById(id);
 /* ---------------- Chart.js helpers ---------------- */
 function applyChartDefaults() {
   Chart.defaults.font.family = '-apple-system, "Segoe UI", system-ui, sans-serif';
-  Chart.defaults.font.size = 11;
+  Chart.defaults.font.size = 12;
   Chart.defaults.color = INK.secondary;
   Chart.defaults.borderColor = INK.grid;
   Chart.defaults.plugins.legend.display = false;
-  Chart.defaults.plugins.tooltip.backgroundColor = '#0b0e15';
-  Chart.defaults.plugins.tooltip.borderColor = 'rgba(0, 240, 255, 0.25)';
+  Chart.defaults.plugins.tooltip.backgroundColor = '#ffffff';
+  Chart.defaults.plugins.tooltip.borderColor = 'rgba(32,76,67, 0.25)';
   Chart.defaults.plugins.tooltip.borderWidth = 1;
   Chart.defaults.plugins.tooltip.titleColor = INK.primary;
   Chart.defaults.plugins.tooltip.bodyColor = INK.secondary;
@@ -257,11 +256,11 @@ function alpha(hex, a) {
 
 const pctTick = (decimals = 0) => (v) => (v * 100).toFixed(decimals) + '%';
 
-/** Diverging blue↔gray↔red scale for correlations in [-1, 1] (dark-mode steps). */
+/** Diverging blue↔gray↔red scale for correlations in [-1, 1] (light steps). */
 function divergingColor(v) {
-  const neutral = [56, 56, 53];          // #383835 dark-mode neutral midpoint
-  const pos = [208, 59, 59];             // red pole (positive correlation)
-  const neg = [42, 120, 214];            // blue pole (negative correlation)
+  const neutral = [243, 245, 241];
+  const pos = [248, 169, 153];             // red pole (positive correlation)
+  const neg = [146, 193, 241];            // blue pole (negative correlation)
   const t = Math.min(1, Math.abs(v));
   const pole = v >= 0 ? pos : neg;
   const c = neutral.map((n, i) => Math.round(n + (pole[i] - n) * t));

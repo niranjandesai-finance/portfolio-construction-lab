@@ -12,7 +12,7 @@ const GOAL_PRESETS = {
 };
 const N_PATHS = 5000;
 const FAN_COLOR = INK.primary;
-const GOAL_COLOR = '#9085e9';
+const GOAL_COLOR = '#6244ad';
 
 const Goals = {
   seed: 20260930,

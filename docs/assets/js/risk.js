@@ -5,8 +5,8 @@
  * contributions, correlation heatmap, historical and custom stress tests.
  * ------------------------------------------------------------------- */
 
-const TAIL_COLOR = '#e66767';         // categorical slot 8 (red, dark step) — loss tail
-const BREACH_COLOR = '#e66767';
+const TAIL_COLOR = '#ae253a';         // categorical slot 8 (red, dark step) — loss tail
+const BREACH_COLOR = '#ae253a';
 
 /** Complementary error function (Numerical Recipes erfcc, |rel err| < 1.2e-7). */
 function erfc(x) {
@@ -289,7 +289,7 @@ const Risk = {
     const names = KEYS.map((k) => ASSET[k].short);
     $('risk-heatmap').innerHTML = `<thead><tr><th></th>${names.map((n) => `<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>` +
       M.map((row, i) => `<tr><th class="row-h">${esc(names[i])}</th>${row.map((v, j) =>
-        i === j ? '<td class="diag" style="background:#1f2430">1.00</td>'
+        i === j ? '<td class="diag" style="background:#edf2f0">1.00</td>'
           : `<td style="background:${divergingColor(v)}" title="${esc(names[i])} vs ${esc(names[j])}: ${v.toFixed(3)}">${v.toFixed(2)}</td>`).join('')}</tr>`).join('') + '</tbody>';
     const iE = KEYS.indexOf('IN_EQ'), gE = KEYS.indexOf('GL_EQ');
     $('risk-corr-note').innerHTML = `Blue = negative, gray = zero, red = positive correlation. India Eq ↔ Global Eq: <strong style="color:var(--text-primary)">${DATA.estimation.corr_daily[iE][gE].toFixed(2)} daily vs ${DATA.estimation.corr_weekly[iE][gE].toFixed(2)} weekly</strong> — ` +

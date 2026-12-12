@@ -7,7 +7,7 @@
 const STRAT_STYLE = {
   bh: { label: 'Buy & hold', color: INK.muted, dash: [] },
   band: { label: 'Band rebalancing', color: INK.primary, dash: [] },
-  cal: { label: 'Calendar rebalancing', color: '#9085e9', dash: [5, 4] },
+  cal: { label: 'Calendar rebalancing', color: '#6244ad', dash: [5, 4] },
 };
 
 const Rebalance = {

@@ -3,26 +3,28 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Portfolio Construction Lab — Multi-Asset Wealth Platform</title>
-<meta name="description" content="Multi-asset portfolio construction platform for an Indian investor: client risk profiling, N-asset efficient frontier and Capital Allocation Line, VaR/CVaR and stress testing, performance attribution, rebalancing and goals-based Monte Carlo planning — built on real market data." />
+<title>Portfolio Construction Lab · Multi-Asset Wealth Platform</title>
+<meta name="description" content="Multi-asset portfolio construction platform for an Indian investor: client risk profiling, N-asset efficient frontier and Capital Allocation Line, VaR/CVaR and stress testing, performance attribution, rebalancing and goals-based Monte Carlo planning · built on real market data." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2305070b'/%3E%3Cg transform='translate%282 8%29 scale%280.53%29'%3E%3Cline x1='14' y1='85.1' x2='170.2' y2='8' stroke='%23ff2ec4' stroke-width='9' stroke-dasharray='16 12' stroke-linecap='round'/%3E%3Cpath d='M83.6 93.7 L79.6 91.6 L75.9 89.5 L72.4 87.4 L69.1 85.3 L66.2 83.2 L63.7 81.1 L61.6 79.0 L60.0 76.9 L59.0 74.8 L58.6 72.7 L58.8 70.5 L59.6 68.4 L61.0 66.3 L62.9 64.2 L65.3 62.1 L68.0 60.0 L71.2 57.9 L74.6 55.8 L78.3 53.7 L82.2 51.6 L86.2 49.5 L90.5 47.4 L94.8 45.3 L99.2 43.2 L103.7 41.1 L108.3 39.0 L113.0 36.8 L117.7 34.7 L122.5 32.6 L127.3 30.5 L132.1 28.4 L137.0 26.3 L141.9 24.2 L146.9 22.1 L151.8 20.0 L156.8 17.9 L161.8 15.8 L166.8 13.7 L171.9 11.6' fill='none' stroke='%2300f0ff' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='79' y='36.3' width='22.4' height='22.4' transform='rotate%2845 90.2 47.5%29' fill='%238b7bff' stroke='%2305070b' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="workspace.css">
 </head>
 <body>
-<div class="boot" id="boot" role="status" aria-live="polite"><svg class="boot-mark" viewBox="4 0 176 100" aria-hidden="true" focusable="false"><defs><linearGradient id="bm-boot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00f0ff"/><stop offset="1" stop-color="#8b7bff"/></linearGradient></defs><line class="bm-cal" x1="14" y1="85.1" x2="170.2" y2="8" stroke="#ff2ec4" stroke-width="5" stroke-dasharray="11 9" stroke-linecap="round" opacity="0.9"/><path class="bm-front" d="M83.6 93.7 L79.6 91.6 L75.9 89.5 L72.4 87.4 L69.1 85.3 L66.2 83.2 L63.7 81.1 L61.6 79.0 L60.0 76.9 L59.0 74.8 L58.6 72.7 L58.8 70.5 L59.6 68.4 L61.0 66.3 L62.9 64.2 L65.3 62.1 L68.0 60.0 L71.2 57.9 L74.6 55.8 L78.3 53.7 L82.2 51.6 L86.2 49.5 L90.5 47.4 L94.8 45.3 L99.2 43.2 L103.7 41.1 L108.3 39.0 L113.0 36.8 L117.7 34.7 L122.5 32.6 L127.3 30.5 L132.1 28.4 L137.0 26.3 L141.9 24.2 L146.9 22.1 L151.8 20.0 L156.8 17.9 L161.8 15.8 L166.8 13.7 L171.9 11.6" fill="none" stroke="url(#bm-boot)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="85.1" r="8" fill="#6b7a8f"/><circle cx="58.5" cy="72.3" r="7.5" fill="#9fb0c3"/><rect x="81" y="38.3" width="18.4" height="18.4" transform="rotate(45 90.2 47.5)" fill="#8b7bff" stroke="#05070b" stroke-width="3"/></svg><span class="boot-label">Loading market data…</span></div>
+<a class="library-link" href="/#projects">← Project library &nbsp; · &nbsp; Niranjan Desai</a>
+<div class="boot" id="boot" role="status" aria-live="polite"><svg class="boot-mark" viewBox="4 0 176 100" aria-hidden="true" focusable="false"><defs><linearGradient id="bm-boot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#204c43"/><stop offset="1" stop-color="#524179"/></linearGradient></defs><line class="bm-cal" x1="14" y1="85.1" x2="170.2" y2="8" stroke="#884634" stroke-width="5" stroke-dasharray="11 9" stroke-linecap="round" opacity="0.9"/><path class="bm-front" d="M83.6 93.7 L79.6 91.6 L75.9 89.5 L72.4 87.4 L69.1 85.3 L66.2 83.2 L63.7 81.1 L61.6 79.0 L60.0 76.9 L59.0 74.8 L58.6 72.7 L58.8 70.5 L59.6 68.4 L61.0 66.3 L62.9 64.2 L65.3 62.1 L68.0 60.0 L71.2 57.9 L74.6 55.8 L78.3 53.7 L82.2 51.6 L86.2 49.5 L90.5 47.4 L94.8 45.3 L99.2 43.2 L103.7 41.1 L108.3 39.0 L113.0 36.8 L117.7 34.7 L122.5 32.6 L127.3 30.5 L132.1 28.4 L137.0 26.3 L141.9 24.2 L146.9 22.1 L151.8 20.0 L156.8 17.9 L161.8 15.8 L166.8 13.7 L171.9 11.6" fill="none" stroke="url(#bm-boot)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="85.1" r="8" fill="#556568"/><circle cx="58.5" cy="72.3" r="7.5" fill="#425557"/><rect x="81" y="38.3" width="18.4" height="18.4" transform="rotate(45 90.2 47.5)" fill="#524179" stroke="#f6f6f1" stroke-width="3"/></svg><span class="boot-label">Loading market data…</span></div>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header class="app-header signature">
   <div class="brand">
-    <svg class="brand-mark" viewBox="4 0 176 100" aria-hidden="true" focusable="false"><defs><linearGradient id="bm-head" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00f0ff"/><stop offset="1" stop-color="#8b7bff"/></linearGradient></defs><line class="bm-cal" x1="14" y1="85.1" x2="170.2" y2="8" stroke="#ff2ec4" stroke-width="5" stroke-dasharray="11 9" stroke-linecap="round" opacity="0.9"/><path class="bm-front" d="M83.6 93.7 L79.6 91.6 L75.9 89.5 L72.4 87.4 L69.1 85.3 L66.2 83.2 L63.7 81.1 L61.6 79.0 L60.0 76.9 L59.0 74.8 L58.6 72.7 L58.8 70.5 L59.6 68.4 L61.0 66.3 L62.9 64.2 L65.3 62.1 L68.0 60.0 L71.2 57.9 L74.6 55.8 L78.3 53.7 L82.2 51.6 L86.2 49.5 L90.5 47.4 L94.8 45.3 L99.2 43.2 L103.7 41.1 L108.3 39.0 L113.0 36.8 L117.7 34.7 L122.5 32.6 L127.3 30.5 L132.1 28.4 L137.0 26.3 L141.9 24.2 L146.9 22.1 L151.8 20.0 L156.8 17.9 L161.8 15.8 L166.8 13.7 L171.9 11.6" fill="none" stroke="url(#bm-head)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="85.1" r="8" fill="#6b7a8f"/><circle cx="58.5" cy="72.3" r="7.5" fill="#9fb0c3"/><rect x="81" y="38.3" width="18.4" height="18.4" transform="rotate(45 90.2 47.5)" fill="#8b7bff" stroke="#05070b" stroke-width="3"/></svg>
+    <svg class="brand-mark" viewBox="4 0 176 100" aria-hidden="true" focusable="false"><defs><linearGradient id="bm-head" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#204c43"/><stop offset="1" stop-color="#524179"/></linearGradient></defs><line class="bm-cal" x1="14" y1="85.1" x2="170.2" y2="8" stroke="#884634" stroke-width="5" stroke-dasharray="11 9" stroke-linecap="round" opacity="0.9"/><path class="bm-front" d="M83.6 93.7 L79.6 91.6 L75.9 89.5 L72.4 87.4 L69.1 85.3 L66.2 83.2 L63.7 81.1 L61.6 79.0 L60.0 76.9 L59.0 74.8 L58.6 72.7 L58.8 70.5 L59.6 68.4 L61.0 66.3 L62.9 64.2 L65.3 62.1 L68.0 60.0 L71.2 57.9 L74.6 55.8 L78.3 53.7 L82.2 51.6 L86.2 49.5 L90.5 47.4 L94.8 45.3 L99.2 43.2 L103.7 41.1 L108.3 39.0 L113.0 36.8 L117.7 34.7 L122.5 32.6 L127.3 30.5 L132.1 28.4 L137.0 26.3 L141.9 24.2 L146.9 22.1 L151.8 20.0 L156.8 17.9 L161.8 15.8 L166.8 13.7 L171.9 11.6" fill="none" stroke="url(#bm-head)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="85.1" r="8" fill="#556568"/><circle cx="58.5" cy="72.3" r="7.5" fill="#425557"/><rect x="81" y="38.3" width="18.4" height="18.4" transform="rotate(45 90.2 47.5)" fill="#524179" stroke="#f6f6f1" stroke-width="3"/></svg>
     <div>
       <h1>Portfolio Construction Lab</h1>
-      <div class="sub">Multi-Asset Allocation · Risk · Planning — INR · data as of <span class="as-of" id="as-of">—</span></div>
+      <div class="sub">Multi-Asset Allocation · Risk · Planning · INR · data as of <span class="as-of" id="as-of">—</span></div>
     </div>
   </div>
   <div class="market-clock">
-    <button type="button" class="btn signature proposal-btn" id="open-explain" title="A plain-language report for clients without a finance background">Explain My Portfolio ↗</button>
-    <button type="button" class="btn signature proposal-btn" id="open-proposal">Client Proposal ↗</button>
+    <button type="button" class="btn signature proposal-btn" id="open-explain" title="A plain-language report for clients without a finance background">Explain My Portfolio →</button>
+    <button type="button" class="btn signature proposal-btn" id="open-proposal">Client Proposal →</button>
     <span class="live-badge" title="Market data refreshed every weekday at 5:30 PM IST by a scheduled pipeline">REAL DATA</span>
     <span id="clock">--:--:--</span>
   </div>
@@ -81,15 +83,12 @@
   <!-- ============ 01 CLIENT PROFILE ============ -->
   <section class="tab-panel active" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile">
     <p class="section-intro">
-      Onboarding as a wealth manager would run it: eight questions scored on two separate dimensions —
-      <strong>willingness</strong> (attitude to risk) and <strong>capacity</strong> (financial ability to absorb losses).
-      The lower of the two governs, and the result is translated into the coefficient of risk aversion
-      <strong>A</strong> in the mean-variance utility <span style="font-family:var(--mono)">U = E[r] − ½·A·σ²</span> that drives the allocation engine.
+      Try changing one answer, then open Allocation to see the effect. The lower of the two scores, willingness and capacity, sets the risk aversion used in the model.
     </p>
-    <div class="panel-grid" style="grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);">
+    <div class="panel-grid profile-grid">
       <div class="card">
         <h2 class="card-title">Risk Questionnaire</h2>
-        <p class="card-desc" id="profile-sample-note">Pre-filled with a sample mid-career salaried client — change any answer and every module updates.</p>
+        <p class="card-desc" id="profile-sample-note">Pre-filled with a sample mid-career salaried client · change any answer and every module updates.</p>
         <div id="q-list"></div>
         <div class="btn-group" style="margin-top:16px">
           <button type="button" class="btn" id="profile-reset">Reset to sample client</button>
@@ -134,7 +133,8 @@
     </div>
 
     <details class="method">
-      <summary>Method — how answers become A</summary>
+      <summary>Method · how answers become A</summary>
+      <p>The model uses risk aversion A in the utility formula U = E[r] − ½·A·σ².</p>
       <p>Each answer scores 0–3. Willingness = Q1–Q4 total ÷ 12; capacity = Q5–Q8 total ÷ 12. The governing score
         is <code>s = min(willingness, capacity)</code>, the standard IPS rule that the more restrictive dimension wins.</p>
       <div class="formula">A(s) = 12 · (1.5 / 12)<sup>s</sup> &nbsp;→&nbsp; s = 0 gives A = 12 (very conservative), s = 1 gives A = 1.5 (aggressive)</div>
@@ -148,7 +148,7 @@
   <section class="tab-panel" id="panel-market" role="tabpanel" aria-labelledby="tab-market" hidden>
     <p class="section-intro">
       Full transparency on what this platform is built from: every instrument in the universe, the <strong>12 stocks</strong> in the
-      Indian equity basket, their latest <strong>closing prices</strong>, returns, ranges, risk and correlations — all real market data,
+      Indian equity basket, their latest <strong>closing prices</strong>, returns, ranges, risk and correlations · all real market data,
       refreshed every weekday evening by the pipeline. Nothing on this page is simulated.
     </p>
     <div class="snapshot-bar" id="mkt-snapshot"></div>
@@ -158,7 +158,7 @@
     <div class="universe-grid" id="mkt-universe"></div>
 
     <div class="card" style="margin-top:18px">
-      <h2 class="card-title">Relative Performance — Rebased to 100 (INR)</h2>
+      <h2 class="card-title">Relative Performance · Rebased to 100 (INR)</h2>
       <div class="perf-controls">
         <div class="seg" role="group" aria-label="Time range" id="mkt-range"></div>
         <div class="toggle-chips" id="mkt-series"></div>
@@ -171,7 +171,7 @@
     <p class="block-sub">Equal-weighted (8.33% each) and rebalanced monthly, chosen to span nine sectors of the Nifty 50. Pick a stock in the chart card below (or click any row); click a column header to sort.</p>
     <div class="stat-row" id="mkt-basket-stats"></div>
     <div class="card">
-      <h2 class="card-title">Constituents — Latest Close &amp; Statistics</h2>
+      <h2 class="card-title">Constituents · Latest Close &amp; Statistics</h2>
       <div class="table-scroll"><table class="data-table sortable" id="mkt-basket-table"></table></div>
       <p class="legend-note">Prices are dividend- and split-adjusted closes from Yahoo Finance. Beta and correlation are vs the Nifty 50 over the last year of daily returns. Market cap, P/E and dividend yield come from the latest quote summary and may be blank if unavailable.</p>
     </div>
@@ -196,7 +196,7 @@
       <div class="legend-row" id="mkt-drill-legend"></div>
       <div class="chart-wrap"><canvas id="chart-mkt-drill" role="img" aria-label="Selected stock closing price versus the Nifty 50"></canvas></div>
 
-      <h2 class="card-title" style="margin-top:20px">Candlestick (OHLC) — <span id="mkt-candle-res">daily candles</span></h2>
+      <h2 class="card-title" style="margin-top:20px">Candlestick (OHLC) · <span id="mkt-candle-res">daily candles</span></h2>
       <div class="legend-row" id="mkt-candle-legend"></div>
       <div class="chart-wrap"><canvas id="chart-mkt-candle" role="img" aria-label="Candlestick chart of the selected stock"></canvas></div>
       <p class="legend-note" id="mkt-candle-note"></p>
@@ -228,7 +228,7 @@
       <div class="card">
         <h2 class="card-title">Macro &amp; Rates</h2>
         <div class="stat-row" id="mkt-macro-stats"></div>
-        <div class="legend-row"><span><span class="line-key" style="border-color:#e6edf7"></span>USD / INR, last 3 years</span></div>
+        <div class="legend-row"><span><span class="line-key" style="border-color:#192e30"></span>USD / INR, last 3 years</span></div>
         <div class="chart-wrap short"><canvas id="chart-mkt-fx" role="img" aria-label="USD to INR exchange rate"></canvas></div>
         <h2 class="card-title" style="margin-top:18px">Risk-Free Rate by Calendar Year</h2>
         <div class="chart-wrap short"><canvas id="chart-mkt-rf" role="img" aria-label="Liquid fund return by calendar year"></canvas></div>
@@ -237,7 +237,7 @@
 
     <div class="card" style="margin-top:16px">
       <h2 class="card-title">Download the Data</h2>
-      <p class="card-desc">Everything the platform computes from is downloadable — verify any number yourself in Excel or Python.</p>
+      <p class="card-desc">Everything the platform computes from is downloadable · verify any number yourself in Excel or Python.</p>
       <div class="btn-group" id="mkt-downloads">
         <button type="button" class="btn" data-dl="snapshot">Snapshot table (CSV)</button>
         <button type="button" class="btn" data-dl="closes">Daily closes, all instruments (CSV)</button>
@@ -249,7 +249,7 @@
     <details class="method">
       <summary>Data dictionary &amp; sourcing</summary>
       <ul>
-        <li><strong>Source.</strong> Yahoo Finance via the open-source <code>yfinance</code> library, called server-side by a GitHub Actions job — no API keys, and your browser makes no market-data calls.</li>
+        <li><strong>Source.</strong> Yahoo Finance via the open-source <code>yfinance</code> library, called server-side by a GitHub Actions job · no API keys, and your browser makes no market-data calls.</li>
         <li><strong>Refresh.</strong> Every weekday (Monday–Friday) at 5:30 PM IST, two hours after the NSE close. US funds show their most recent completed session, since the US market closes after the run; a session still in progress is never recorded as a close. Each instrument shows its own last close date; NSE and US markets close on different days and holidays. GitHub sometimes starts scheduled jobs a few hours late.</li>
         <li><strong>Prices daily, estimation weekly.</strong> Prices, returns, VaR and charts use the latest daily closes. The optimizer's expected returns and covariances use completed Friday-to-Friday weeks only, so the efficient frontier updates once a week rather than jittering day to day.</li>
         <li><strong>Prices.</strong> Dividend- and split-adjusted closes. Bad ticks (a price that collapses and snaps back within days) are removed automatically and listed in the footer.</li>
@@ -335,14 +335,14 @@
     </div>
 
     <details class="method">
-      <summary>Method — optimization, shrinkage and the complete portfolio</summary>
+      <summary>Method · optimization, shrinkage and the complete portfolio</summary>
       <p><strong>Inputs.</strong> Weekly (Friday-close) INR returns over the common window; USD sleeves converted at USDINR, unhedged.
         Weekly sampling avoids the non-synchronous close problem (NSE closes ~10:00 UTC, US ~20:00 UTC), which biases daily
         cross-market correlations toward zero. Means and covariances are annualized ×52.</p>
       <p><strong>Policy model.</strong> Sample means are shrunk with the Bayes-Stein estimator (Jorion, 1986) toward the mean
         of the global minimum-variance portfolio, and every sleeve is bounded to a 5–50% policy range, as an IPS would.</p>
       <div class="formula">μ<sub>BS</sub> = (1 − φ)·μ̂ + φ·μ<sub>0</sub>·1,&nbsp;&nbsp; φ = (N+2) / [(N+2) + T·(μ̂ − μ<sub>0</sub>1)′ Σ̂<sup>−1</sup> (μ̂ − μ<sub>0</sub>1)]</div>
-      <p><strong>Textbook model.</strong> Raw sample means, long-only, weights in [0, 1] — the classroom formulation, shown
+      <p><strong>Textbook model.</strong> Raw sample means, long-only, weights in [0, 1] · the classroom formulation, shown
         for contrast. Its corner solutions illustrate why practitioners shrink estimates and impose ranges.</p>
       <p><strong>Frontier.</strong> For 120 target returns between the MVP and the maximum-return portfolio the pipeline
         solves <code>min w′Σw</code> s.t. <code>w′μ = target, Σw = 1, bounds</code>. The ORP maximizes
@@ -412,13 +412,13 @@
           <div class="card">
             <h2 class="card-title">Risk Contribution vs Weight</h2>
             <p class="chart-tip">Share of portfolio variance each sleeve contributes: w<sub>i</sub>(Σw)<sub>i</sub> / w′Σw.</p>
-            <div class="legend-row"><span><span class="swatch" style="background:#6b7a8f"></span>Capital weight</span><span><span class="swatch" style="background:#e6edf7"></span>Risk contribution</span></div>
+            <div class="legend-row"><span><span class="swatch" style="background:#556568"></span>Capital weight</span><span><span class="swatch" style="background:#192e30"></span>Risk contribution</span></div>
             <div class="chart-wrap"><canvas id="chart-risk-contrib" role="img" aria-label="Risk contribution by sleeve"></canvas></div>
           </div>
         </div>
 
         <div class="card" style="margin-top:16px">
-          <h2 class="card-title">VaR Backtest — Rolling 250-Day Historical VaR</h2>
+          <h2 class="card-title">VaR Backtest · Rolling 250-Day Historical VaR</h2>
           <div class="stat-row" id="risk-bt-stats"></div>
           <div class="legend-row" id="risk-bt-legend"></div>
           <div class="chart-wrap"><canvas id="chart-risk-bt" role="img" aria-label="Daily returns against rolling VaR with breaches"></canvas></div>
@@ -445,7 +445,7 @@
           <h2 class="card-title">Historical Stress Scenarios</h2>
           <p class="card-desc">Each sleeve's actual return over the crisis window, applied to today's weights. Badges show whether a sleeve's input is the live vehicle, a documented proxy, or an explicit assumption.</p>
           <div class="table-scroll"><table class="data-table" id="risk-stress-table"></table></div>
-          <div class="legend-row" style="margin-top:14px"><span><span class="swatch" style="background:#e6edf7"></span>Selected portfolio</span><span><span class="swatch" style="background:#6b7a8f"></span>Nifty 50</span></div>
+          <div class="legend-row" style="margin-top:14px"><span><span class="swatch" style="background:#192e30"></span>Selected portfolio</span><span><span class="swatch" style="background:#556568"></span>Nifty 50</span></div>
           <div class="chart-wrap short"><canvas id="chart-risk-stress" role="img" aria-label="Stress scenario impact"></canvas></div>
         </div>
 
@@ -459,7 +459,7 @@
     </div>
 
     <details class="method">
-      <summary>Method — VaR, Expected Shortfall, backtesting and stress</summary>
+      <summary>Method · VaR, Expected Shortfall, backtesting and stress</summary>
       <p><strong>Historical simulation.</strong> Today's weights applied to every daily return vector in the window (hypothetical P&amp;L).
         h-day VaR uses overlapping compounded h-day returns. VaR = −q<sub>1−c</sub>; ES/CVaR = −mean of returns at or below that quantile.</p>
       <div class="formula">Parametric: VaR = −(μ·h + z<sub>1−c</sub>·σ·√h),&nbsp;&nbsp; ES = −(μ·h − σ·√h·φ(z<sub>1−c</sub>)/(1−c))</div>
@@ -507,8 +507,8 @@
         <div class="card">
           <h2 class="card-title">Read With Care</h2>
           <ul class="note-list">
-            <li><strong>In-sample.</strong> ORP weights were estimated on this same window, so the backtest flatters the optimized portfolios — especially alpha.</li>
-            <li><strong>Survivorship.</strong> The Indian equity basket was picked from today's large caps, which biases its history — and the selection effect — upward.</li>
+            <li><strong>In-sample.</strong> ORP weights were estimated on this same window, so the backtest flatters the optimized portfolios · especially alpha.</li>
+            <li><strong>Survivorship.</strong> The Indian equity basket was picked from today's large caps, which biases its history · and the selection effect · upward.</li>
             <li><strong>Benchmark.</strong> Nifty 50 BeES (incl. dividends reinvested by the fund) stands in for the Nifty 50 total-return index.</li>
           </ul>
         </div>
@@ -540,7 +540,7 @@
           <p class="card-desc" id="perf-brinson-desc"></p>
           <div class="chart-row two-col">
             <div>
-              <div class="legend-row"><span><span class="swatch" style="background:#e6edf7"></span>Allocation</span><span><span class="swatch" style="background:#9085e9"></span>Selection</span><span><span class="swatch" style="background:#6b7a8f"></span>Interaction</span></div>
+              <div class="legend-row"><span><span class="swatch" style="background:#192e30"></span>Allocation</span><span><span class="swatch" style="background:#9085e9"></span>Selection</span><span><span class="swatch" style="background:#556568"></span>Interaction</span></div>
               <div class="chart-wrap"><canvas id="chart-perf-brinson" role="img" aria-label="Attribution effects by sleeve"></canvas></div>
             </div>
             <div>
@@ -555,7 +555,7 @@
     </div>
 
     <details class="method">
-      <summary>Method — ratios and attribution</summary>
+      <summary>Method · ratios and attribution</summary>
       <div class="formula">Sharpe = (R̄<sub>p</sub> − R̄<sub>f</sub>)/σ<sub>p</sub> · Sortino = (R̄<sub>p</sub> − R̄<sub>f</sub>)/σ<sub>down</sub> · Treynor = (R̄<sub>p</sub> − R̄<sub>f</sub>)/β · α<sub>J</sub> = (R̄<sub>p</sub> − R̄<sub>f</sub>) − β(R̄<sub>m</sub> − R̄<sub>f</sub>) · TE = σ(R<sub>p</sub> − R<sub>m</sub>)</div>
       <p>All annualized from daily returns (means ×252, deviations ×√252). Downside deviation uses the risk-free rate as the target:
         √(mean(min(R<sub>p</sub> − R<sub>f</sub>, 0)²)). β is the slope of portfolio excess returns on Nifty 50 excess returns.</p>
@@ -563,7 +563,7 @@
         and segment benchmark returns R<sub>b,i</sub>:</p>
       <div class="formula">Allocation<sub>i</sub> = (w<sub>p,i</sub> − w<sub>b,i</sub>)(R<sub>b,i</sub> − R<sub>b</sub>) · Selection<sub>i</sub> = w<sub>b,i</sub>(R<sub>p,i</sub> − R<sub>b,i</sub>) · Interaction<sub>i</sub> = (w<sub>p,i</sub> − w<sub>b,i</sub>)(R<sub>p,i</sub> − R<sub>b,i</sub>)</div>
       <p>The Indian equity segment benchmark is the Nifty 50; every other sleeve is its own benchmark (passive ETF), and the cash segment
-        is the liquid fund — so selection arises only from the stock basket and, if leveraged, from financing cost. Monthly effects
+        is the liquid fund · so selection arises only from the stock basket and, if leveraged, from financing cost. Monthly effects
         are linked with Carino (1999) log-smoothing coefficients so they sum exactly to the cumulative active return.</p>
     </details>
   </section>
@@ -653,14 +653,14 @@
     </div>
 
     <details class="method">
-      <summary>Method — drift, triggers and costs</summary>
+      <summary>Method · drift, triggers and costs</summary>
       <p>Each sleeve's holding compounds at its own daily INR return; the cash leg earns the liquid-fund return (or pays it plus the
         borrowing spread if levered). On each monitoring date the band strategy checks every sleeve: absolute bands trigger when
         |w − w*| exceeds the band in percentage points; relative bands when |w − w*| / w* exceeds the band in percent. When triggered,
         the whole portfolio is traded back to target.</p>
       <div class="formula">cost = c · Σ<sub>i</sub> |V·w<sub>i</sub> − V·w*<sub>i</sub>| &nbsp;&nbsp;(c in bp per rupee traded, one-way)</div>
       <p>Costs proxy brokerage, exchange charges, STT and bid-ask spread on ETFs and large caps. <strong>Capital-gains tax on
-        rebalancing sales is not modeled</strong> — in a taxable Indian account it would further favour wider bands or rebalancing
+        rebalancing sales is not modeled</strong> · in a taxable Indian account it would further favour wider bands or rebalancing
         with new cash flows.</p>
     </details>
   </section>
@@ -734,7 +734,7 @@
       <div>
         <div class="stat-row" id="goal-stats"></div>
         <div class="card">
-          <h2 class="card-title">Projected Wealth — Fan Chart</h2>
+          <h2 class="card-title">Projected Wealth · Fan Chart</h2>
           <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
             <div class="legend-row" id="goal-fan-legend" style="margin:0"></div>
             <label class="check-row" style="margin:0"><input type="checkbox" id="goal-real" /> Show in today's ₹ (real)</label>
@@ -760,7 +760,7 @@
     </div>
 
     <details class="method">
-      <summary>Method — the simulation</summary>
+      <summary>Method · the simulation</summary>
       <p>Annual arithmetic expected return μ and volatility σ default to the client's complete portfolio on the Allocation tab (ex-ante,
         policy or textbook model as selected). They are converted to lognormal parameters by moment matching so that the
         simulated simple returns have exactly that mean and variance:</p>
@@ -768,15 +768,15 @@
       <p>Each month the SIP is added at the start and the balance compounds by e<sup>r<sub>t</sub></sup>; the SIP steps up once a year.
         The target is inflated to nominal rupees at the chosen inflation rate. Because terminal wealth on each path is linear in the SIP,
         W<sub>T</sub> = a<sub>i</sub> + SIP·b<sub>i</sub>, the SIP that reaches the goal with confidence q is solved exactly as the q-quantile of
-        per-path break-even SIPs (G − a<sub>i</sub>)/b<sub>i</sub>. Returns are i.i.d. — no regime shifts, fat tails or sequence-of-return
-        clustering — and the 5,000 paths use a seeded PRNG so results are reproducible.</p>
+        per-path break-even SIPs (G − a<sub>i</sub>)/b<sub>i</sub>. Returns are i.i.d. · no regime shifts, fat tails or sequence-of-return
+        clustering · and the 5,000 paths use a seeded PRNG so results are reproducible.</p>
     </details>
   </section>
 
 </main>
 
 <footer class="footer-note">
-  <div class="footer-brand"><svg class="footer-mark" viewBox="4 0 176 100" aria-hidden="true" focusable="false"><defs><linearGradient id="bm-foot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00f0ff"/><stop offset="1" stop-color="#8b7bff"/></linearGradient></defs><line class="bm-cal" x1="14" y1="85.1" x2="170.2" y2="8" stroke="#ff2ec4" stroke-width="5" stroke-dasharray="11 9" stroke-linecap="round" opacity="0.9"/><path class="bm-front" d="M83.6 93.7 L79.6 91.6 L75.9 89.5 L72.4 87.4 L69.1 85.3 L66.2 83.2 L63.7 81.1 L61.6 79.0 L60.0 76.9 L59.0 74.8 L58.6 72.7 L58.8 70.5 L59.6 68.4 L61.0 66.3 L62.9 64.2 L65.3 62.1 L68.0 60.0 L71.2 57.9 L74.6 55.8 L78.3 53.7 L82.2 51.6 L86.2 49.5 L90.5 47.4 L94.8 45.3 L99.2 43.2 L103.7 41.1 L108.3 39.0 L113.0 36.8 L117.7 34.7 L122.5 32.6 L127.3 30.5 L132.1 28.4 L137.0 26.3 L141.9 24.2 L146.9 22.1 L151.8 20.0 L156.8 17.9 L161.8 15.8 L166.8 13.7 L171.9 11.6" fill="none" stroke="url(#bm-foot)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="85.1" r="8" fill="#6b7a8f"/><circle cx="58.5" cy="72.3" r="7.5" fill="#9fb0c3"/><rect x="81" y="38.3" width="18.4" height="18.4" transform="rotate(45 90.2 47.5)" fill="#8b7bff" stroke="#05070b" stroke-width="3"/></svg><span>Portfolio Construction Lab</span></div>
+  <div class="footer-brand"><svg class="footer-mark" viewBox="4 0 176 100" aria-hidden="true" focusable="false"><defs><linearGradient id="bm-foot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#204c43"/><stop offset="1" stop-color="#524179"/></linearGradient></defs><line class="bm-cal" x1="14" y1="85.1" x2="170.2" y2="8" stroke="#884634" stroke-width="5" stroke-dasharray="11 9" stroke-linecap="round" opacity="0.9"/><path class="bm-front" d="M83.6 93.7 L79.6 91.6 L75.9 89.5 L72.4 87.4 L69.1 85.3 L66.2 83.2 L63.7 81.1 L61.6 79.0 L60.0 76.9 L59.0 74.8 L58.6 72.7 L58.8 70.5 L59.6 68.4 L61.0 66.3 L62.9 64.2 L65.3 62.1 L68.0 60.0 L71.2 57.9 L74.6 55.8 L78.3 53.7 L82.2 51.6 L86.2 49.5 L90.5 47.4 L94.8 45.3 L99.2 43.2 L103.7 41.1 L108.3 39.0 L113.0 36.8 L117.7 34.7 L122.5 32.6 L127.3 30.5 L132.1 28.4 L137.0 26.3 L141.9 24.2 L146.9 22.1 L151.8 20.0 L156.8 17.9 L161.8 15.8 L166.8 13.7 L171.9 11.6" fill="none" stroke="url(#bm-foot)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="85.1" r="8" fill="#556568"/><circle cx="58.5" cy="72.3" r="7.5" fill="#425557"/><rect x="81" y="38.3" width="18.4" height="18.4" transform="rotate(45 90.2 47.5)" fill="#524179" stroke="#f6f6f1" stroke-width="3"/></svg><span>Portfolio Construction Lab</span></div>
   <div><strong>Data.</strong> <span id="footer-dq">—</span></div>
   <div style="margin-top:6px"><strong>Disclaimer.</strong> An independent educational project applying investment-analysis and
     financial-risk-management coursework. Historical estimates are not forecasts, and nothing here is investment advice.</div>
@@ -823,5 +823,6 @@
 <script src="assets/js/proposal.js"></script>
 <script src="assets/js/explain.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="chart-access.js"></script>
 </body>
 </html>

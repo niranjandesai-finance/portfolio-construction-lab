@@ -7,11 +7,11 @@
  * Everything here is read straight from the pipeline's snapshot.
  * ------------------------------------------------------------------- */
 
-const PAIR_COLORS = ['#9085e9', '#e66767', '#008300', INK.secondary];   // categorical slots 7, 8, 6 + neutral
-const POS_COLOR = '#3987e5', NEG_COLOR = '#e66767';                   // diverging poles for gains / losses
+const PAIR_COLORS = ['#7351b0', '#b15013', '#007684', INK.secondary];   // categorical slots 7, 8, 6 + neutral
+const POS_COLOR = '#00653a', NEG_COLOR = '#ae253a';                   // diverging poles for gains / losses
 // Candles use the market convention (green up / red down) — the same tokens as the
 // gain/loss cells in the tables; the legend's "Up / Down" labels carry the meaning too.
-const CANDLE_UP = '#0ca30c', CANDLE_DOWN = '#e34948';
+const CANDLE_UP = '#00653a', CANDLE_DOWN = '#ae253a';
 const UNIVERSE_ORDER = ['IN_EQ', 'IN_GOLD', 'IN_DEBT', 'GL_EQ', 'GL_BOND', 'BENCH', 'FX', 'RF'];
 const ROLE_LABEL = { sleeve: 'Sleeve', benchmark: 'Benchmark', fx: 'Currency', rf: 'Risk-free', index: 'Index', stock: 'Stock' };
 const RANGES = [['1M', 30], ['3M', 91], ['6M', 182], ['YTD', 'ytd'], ['1Y', 365], ['3Y', 1096], ['All', null]];
@@ -277,7 +277,7 @@ const Market = {
         label: isB ? 'Nifty 50' : isR ? 'Risk-free (liquid fund)' : ASSET[k].name,
         data,
         borderColor: isB ? INK.secondary : SERIES_COLORS[isR ? 'CASH' : k],
-        borderDash: isB ? [6, 4] : isR ? [2, 3] : [],
+        borderDash: isB ? [6, 4] : isR ? [2, 3] : ({ IN_GOLD: [9, 3], IN_DEBT: [4, 2], GL_EQ: [10, 3, 2, 3], GL_BOND: [3, 2, 1, 2] })[k] || [],
         borderWidth: isB || isR ? 1.5 : 2,
         pointRadius: 0,
       };
@@ -485,7 +485,7 @@ const Market = {
     const t = this.M.basket.tickers.map((x) => this.short(x));
     const C = this.M.basket.corr_weekly, cn = this.M.basket.corr_nifty;
     $('mkt-corr').innerHTML = `<thead><tr><th></th>${t.map((x) => `<th><span class="vert">${esc(x)}</span></th>`).join('')}<th><span class="vert">NIFTY</span></th></tr></thead><tbody>` +
-      C.map((row, i) => `<tr><th class="row-h">${esc(t[i])}</th>${row.map((v, j) => (i === j ? '<td class="diag" style="background:#1f2430">—</td>'
+      C.map((row, i) => `<tr><th class="row-h">${esc(t[i])}</th>${row.map((v, j) => (i === j ? '<td class="diag" style="background:#edf2f0">—</td>'
         : `<td style="background:${divergingColor(v)}" title="${esc(t[i])} vs ${esc(t[j])}: ${v.toFixed(3)}">${v.toFixed(2)}</td>`)).join('')}
         <td class="nifty-col" style="background:${divergingColor(cn[i])}" title="${esc(t[i])} vs Nifty 50: ${cn[i].toFixed(3)}">${cn[i].toFixed(2)}</td></tr>`).join('') + '</tbody>';
     let hi = { v: -2 }, lo = { v: 2 };
@@ -516,7 +516,7 @@ const Market = {
       data: { labels: st.map((x) => this.short(x.ticker)), datasets: [{ label: '1Y return', data: st.map((x) => x.ret['1Y']), backgroundColor: st.map((x) => (x.ret['1Y'] >= 0 ? POS_COLOR : NEG_COLOR)), borderRadius: 3 }] },
       options: {
         animation: false,
-        scales: { y: { ticks: { callback: pctTick(0) }, grid: { color: (c) => (c.tick.value === 0 ? alpha(INK.secondary, 0.5) : INK.grid) } }, x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 60, font: { size: 10 } } } },
+        scales: { y: { ticks: { callback: pctTick(0) }, grid: { color: (c) => (c.tick.value === 0 ? alpha(INK.secondary, 0.5) : INK.grid) } }, x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 60, font: { size: 12 } } } },
         plugins: { tooltip: { callbacks: { label: (it) => `1Y: ${fmtSignedPct(it.raw, 1)}` } } },
       },
     });
@@ -530,7 +530,7 @@ const Market = {
       type: 'line',
       data: {
         labels: rc.dates,
-        datasets: pairs.map((p, i) => ({ label: nm(p), data: rc.pairs[p], borderColor: PAIR_COLORS[i], pointRadius: 0, borderWidth: 1.8 })),
+        datasets: pairs.map((p, i) => ({ label: nm(p), data: rc.pairs[p], borderColor: PAIR_COLORS[i], borderDash: [[], [7, 3], [2, 3], [8, 3, 2, 3]][i], pointRadius: 0, borderWidth: 1.8 })),
       },
       options: {
         animation: false,
@@ -544,7 +544,7 @@ const Market = {
     });
     $('mkt-roll-legend').innerHTML = pairs.map((p, i) => {
       const v = rc.pairs[p];
-      return `<span><span class="line-key" style="border-color:${PAIR_COLORS[i]}"></span>${esc(nm(p))} <span style="color:var(--text-muted)">now ${v[v.length - 1].toFixed(2)}</span></span>`;
+      return `<span><span class="line-key" style="border-color:${PAIR_COLORS[i]};border-top-style:${i === 2 ? 'dotted' : i ? 'dashed' : 'solid'}"></span>${esc(nm(p))} <span style="color:var(--text-muted)">now ${v[v.length - 1].toFixed(2)}</span></span>`;
     }).join('');
   },
 
