@@ -1,0 +1,59 @@
+name: Markets data refresh
+
+on:
+  schedule:
+    # NSE market-hours coverage (~9:00-15:45 IST = 3:30-10:15 UTC), every ~15 min, weekdays.
+    # India has no daylight saving, so this stays fixed year-round. GitHub Actions does not
+    # guarantee exact timing for scheduled jobs (it can start a few minutes late under load),
+    # so treat "every 15 minutes" as approximate, not a live feed.
+    - cron: "30,45 3 * * 1-5"
+    - cron: "*/15 4-9 * * 1-5"
+    - cron: "0,15 10 * * 1-5"
+    # Outside NSE hours, weekdays: hourly. RBI/Damodaran/macro/news and global markets
+    # (US, Europe, Asia) still move outside NSE's own session.
+    - cron: "0 0-2,11-23 * * 1-5"
+    # Weekends: every 4 hours, mainly for global markets, commodities and news.
+    - cron: "0 */4 * * 0,6"
+  workflow_dispatch: {}   # manual run from the Actions tab
+
+permissions:
+  contents: write   # push the refreshed data files back to the repo
+
+concurrency:
+  group: markets-refresh
+  cancel-in-progress: true   # a stale in-flight run can be superseded by the next scheduled tick
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pipeline/markets_requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r pipeline/markets_requirements.txt
+
+      # markets.py tolerates partial failures (per-block try/except, falls back to the
+      # last successful value and marks it "stale") and only exits non-zero if every
+      # single block failed, so a single flaky source never blocks the whole refresh.
+      #
+      # FRED_API_KEY is optional: without it the India CPI/GDP block is simply marked
+      # stale/unavailable on the page — everything else still refreshes normally.
+      - name: Run markets pipeline
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python pipeline/markets.py
+
+      - name: Commit refreshed markets data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/markets-data.json docs/data/markets-data.js
+          git commit -m "Markets data refresh $(date -u +'%Y-%m-%dT%H:%M:%SZ')" || echo "No changes to commit"
+          git push

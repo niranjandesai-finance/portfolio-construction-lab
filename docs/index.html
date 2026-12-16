@@ -76,6 +76,9 @@
   <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-performance" id="tab-performance" data-tab="performance">05 · Performance</button>
   <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-rebalance" id="tab-rebalance" data-tab="rebalance">06 · Rebalancing</button>
   <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-goals" id="tab-goals" data-tab="goals">07 · Goals</button>
+  <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-markets" id="tab-markets" data-tab="markets">08 · Markets</button>
+  <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-sectors" id="tab-sectors" data-tab="sectors">09 · Sectors</button>
+  <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-economy" id="tab-economy" data-tab="economy">10 · Economy</button>
 </nav>
 
 <main id="main-content">
@@ -773,6 +776,168 @@
     </details>
   </section>
 
+  <!-- ============ 08 MARKETS ============ -->
+  <section class="tab-panel" id="panel-markets" role="tabpanel" aria-labelledby="tab-markets" hidden>
+    <p class="section-intro">
+      A broad, free snapshot of Indian and global markets · benchmarks, sector indices, NSE stock quotes, RBI policy
+      rates, G-sec/T-bill yields, currencies, commodities, Aswath Damodaran's India risk premiums, macro data and
+      headlines. Refreshed by a scheduled pipeline (about every 15 minutes in NSE hours, slower outside). Every
+      figure carries its own source and "as of" time · see <a href="#mkt2-sources-detail">Sources &amp; freshness</a> below.
+      <strong>Education only, not investment advice.</strong>
+    </p>
+
+    <div class="mkt2-updated" id="mkt2-updated"></div>
+
+    <div class="snapshot-bar" id="mkt2-snapshot"></div>
+
+    <h2 class="block-title">Sector Indices</h2>
+    <p class="block-sub" id="mkt2-sectors-note"></p>
+    <div class="chart-wrap short"><canvas id="chart-mkt2-sectors" role="img" aria-label="Sector index performance"></canvas></div>
+
+    <h2 class="block-title">NSE Stocks</h2>
+    <p class="block-sub" id="mkt2-stocks-note"></p>
+    <div class="card">
+      <h2 class="card-title">Search &amp; Quotes</h2>
+      <input type="search" class="text-input" id="mkt2-search" placeholder="Search by symbol or company name…" aria-label="Search stocks" style="margin-bottom:14px" />
+      <div class="table-scroll"><table class="data-table sortable" id="mkt2-stock-table"></table></div>
+      <p class="legend-note" id="mkt2-stock-count"></p>
+    </div>
+
+    <div class="chart-row two-col" style="margin-top:16px">
+      <div class="card">
+        <h2 class="card-title">Top Gainers</h2>
+        <div class="table-scroll"><table class="data-table" id="mkt2-gainers"></table></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Top Losers</h2>
+        <div class="table-scroll"><table class="data-table" id="mkt2-losers"></table></div>
+      </div>
+    </div>
+
+    <div class="chart-row two-col" style="margin-top:16px">
+      <div class="card">
+        <h2 class="card-title">RBI Policy Rates &amp; Reserve Ratios</h2>
+        <div class="stat-row" id="mkt2-rbi"></div>
+        <p class="legend-note" id="mkt2-rbi-note"></p>
+      </div>
+      <div class="card">
+        <h2 class="card-title">G-Sec &amp; T-Bill Yields</h2>
+        <div class="table-scroll"><table class="data-table" id="mkt2-gsec"></table></div>
+        <p class="legend-note" id="mkt2-gsec-note"></p>
+      </div>
+    </div>
+
+    <div class="chart-row two-col" style="margin-top:16px">
+      <div class="card">
+        <h2 class="card-title">INR Exchange Rates</h2>
+        <div class="stat-row" id="mkt2-fx"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Commodities</h2>
+        <div class="stat-row" id="mkt2-commod"></div>
+        <p class="legend-note" id="mkt2-commod-note"></p>
+      </div>
+    </div>
+
+    <h2 class="block-title">Global Markets</h2>
+    <p class="block-sub">US 10-Year Treasury yield plus the world's major equity benchmarks, for context on what is driving FII flows into/out of India.</p>
+    <div class="stat-row" id="mkt2-global"></div>
+
+    <div class="chart-row two-col" style="margin-top:16px">
+      <div class="card">
+        <h2 class="card-title">Damodaran · India Risk Premiums</h2>
+        <div id="mkt2-damodaran"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">India Macro</h2>
+        <div class="stat-row" id="mkt2-macro"></div>
+      </div>
+    </div>
+
+    <h2 class="block-title">Market News</h2>
+    <div class="card">
+      <ul class="note-list" id="mkt2-news"></ul>
+    </div>
+
+    <details class="method" id="mkt2-sources-detail">
+      <summary>Sources &amp; freshness</summary>
+      <ul id="mkt2-sources"></ul>
+      <p class="legend-note">A section marked <strong>stale</strong> shows the last value this pipeline fetched successfully, not a live number · the page never silently blanks a figure or quietly shows wrong data as current.</p>
+    </details>
+  </section>
+
+  <!-- ============ 09 SECTORS ============ -->
+  <section class="tab-panel" id="panel-sectors" role="tabpanel" aria-labelledby="tab-sectors" hidden>
+    <p class="section-intro">
+      NSE sector indices on returns, momentum and relative strength vs. Nifty 50, a sector-rotation map, and a
+      fundamentals + technicals deep dive on 3 large caps in each of 8 sectors. Refreshed once daily after the NSE
+      close. <strong>Education only, not investment advice.</strong>
+    </p>
+
+    <div class="mkt2-updated" id="sec-updated"></div>
+
+    <h2 class="block-title">Sector Performance</h2>
+    <p class="block-sub" id="sec-perf-note"></p>
+    <div class="table-scroll"><table class="data-table sortable" id="sec-perf-table"></table></div>
+
+    <h2 class="block-title" style="margin-top:22px">Sector Rotation Map</h2>
+    <p class="block-sub">Relative strength (x-axis) vs. Nifty 50 over the trailing 3 months, and the 1-month change in that ratio (y-axis, momentum). Each quadrant follows the standard relative-rotation-graph convention.</p>
+    <div class="chart-wrap"><canvas id="chart-sec-rotation" role="img" aria-label="Sector rotation map"></canvas></div>
+
+    <h2 class="block-title" style="margin-top:22px">Industry Deep Dive</h2>
+    <p class="block-sub" id="sec-deep-note"></p>
+    <div class="toggle-chips" id="sec-chips" role="group" aria-label="Choose a sector"></div>
+    <div class="card" style="margin-top:12px">
+      <h2 class="card-title" id="sec-deep-title">Deep dive</h2>
+      <div class="table-scroll"><table class="data-table" id="sec-deep-table"></table></div>
+    </div>
+
+    <details class="method">
+      <summary>Formulas &amp; assumptions</summary>
+      <div class="formula" id="sec-formula-rs">RS-Ratio = 100 &middot; (1 + sector 3m return) / (1 + Nifty 50 3m return) &middot; Momentum = RS-Ratio(now) &minus; RS-Ratio(1 month ago)</div>
+      <div class="formula">RSI(14), Wilder smoothing: RS = avg gain / avg loss over 14 periods &middot; RSI = 100 &minus; 100/(1+RS)</div>
+      <div class="formula">MACD(12,26,9): MACD = EMA12(close) &minus; EMA26(close) &middot; Signal = EMA9(MACD) &middot; Histogram = MACD &minus; Signal</div>
+      <div class="formula" id="sec-formula-wacc">WACC = E/(E+D)&middot;Ke + D/(E+D)&middot;Kd&middot;(1&minus;T) &middot; Ke = Rf + &beta;&middot;ERP (CAPM) &middot; Kd = Rf + credit spread &middot; E = market cap, D = total debt</div>
+      <p class="legend-note">Rf (India 10Y G-sec yield) and ERP (Damodaran's India total equity risk premium) are read from the Markets tab's own pipeline output; the credit spread (1.50 pp) and India's effective corporate tax rate (25.17%, the Section 115BAA concessional regime most large listed companies use) are documented assumptions, not fetched figures. For banks, Yahoo's reported "total debt" includes customer deposits, so WACC and debt-based figures there are indicative only, not a lending-specific model.</p>
+    </details>
+  </section>
+
+  <!-- ============ 10 ECONOMY ============ -->
+  <section class="tab-panel" id="panel-economy" role="tabpanel" aria-labelledby="tab-economy" hidden>
+    <p class="section-intro">
+      India vs. 13 other economies on GDP growth, CPI inflation, unemployment and central-bank policy rates, each
+      with up to 20 years of history, a multi-country comparison and a cross-country heatmap. Refreshed once daily.
+      <strong>Education only, not investment advice.</strong>
+    </p>
+
+    <div class="mkt2-updated" id="eco-updated"></div>
+
+    <h2 class="block-title">India — Key Indicators</h2>
+    <div class="snapshot-bar" id="eco-tiles"></div>
+
+    <h2 class="block-title" style="margin-top:22px">History</h2>
+    <div class="perf-controls">
+      <div class="seg" id="eco-indicator-seg" role="tablist" aria-label="Indicator"></div>
+    </div>
+    <div class="chart-wrap"><canvas id="chart-eco-history" role="img" aria-label="India indicator history"></canvas></div>
+    <p class="legend-note" id="eco-history-note"></p>
+
+    <h2 class="block-title" style="margin-top:22px">Compare Countries</h2>
+    <p class="block-sub">Pick up to 4 countries. Observation dates and frequency can differ between countries — shown beside each figure, never hidden.</p>
+    <div class="toggle-chips" id="eco-country-chips"></div>
+    <div class="chart-wrap" style="margin-top:12px"><canvas id="chart-eco-compare" role="img" aria-label="Country comparison"></canvas></div>
+
+    <h2 class="block-title" style="margin-top:22px">Global Heatmap</h2>
+    <p class="block-sub">Each indicator's latest available observation per country. Colour shows relative position within that column, not an automatic judgement of better or worse. Observation dates differ by country — hover a cell to check.</p>
+    <div class="table-scroll"><table class="data-table" id="eco-heatmap"></table></div>
+
+    <details class="method" id="eco-sources-detail">
+      <summary>Sources &amp; methodology</summary>
+      <ul id="eco-sources"></ul>
+      <p class="legend-note">Fallback order: World Bank first, IMF World Economic Outlook (DataMapper) only where a country has no World Bank observation for that indicator. Policy rates are FRED's OECD-sourced call-money/interbank proxy for all 14 countries, for a consistent comparison (India's actual RBI repo rate is on the Markets tab). "Refreshed" is when this pipeline last ran; "observation" is the period the figure itself describes — releases are monthly, quarterly or annual and may be revised, so the two dates are shown separately throughout.</p>
+    </details>
+  </section>
+
 </main>
 
 <footer class="footer-note">
@@ -811,6 +976,9 @@
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.1/dist/chartjs-chart-financial.min.js"></script>
 <script src="data/portfolio-data.js"></script>
+<script src="data/markets-data.js"></script>
+<script src="data/sectors-data.js"></script>
+<script src="data/economy-data.js"></script>
 <script src="assets/js/utils.js"></script>
 <script src="assets/js/state.js"></script>
 <script src="assets/js/profile.js"></script>
@@ -820,6 +988,9 @@
 <script src="assets/js/performance.js"></script>
 <script src="assets/js/rebalance.js"></script>
 <script src="assets/js/goals.js"></script>
+<script src="assets/js/markets-tab.js"></script>
+<script src="assets/js/sectors-tab.js"></script>
+<script src="assets/js/economy-tab.js"></script>
 <script src="assets/js/proposal.js"></script>
 <script src="assets/js/explain.js"></script>
 <script src="assets/js/main.js"></script>
