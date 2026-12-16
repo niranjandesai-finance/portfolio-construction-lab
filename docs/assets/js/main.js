@@ -33,6 +33,8 @@
     rebalance: typeof Rebalance !== 'undefined' ? Rebalance : null,
     goals: typeof Goals !== 'undefined' ? Goals : null,
     markets: typeof Markets !== 'undefined' ? Markets : null,
+    sectors: typeof Sectors !== 'undefined' ? Sectors : null,
+    economy: typeof Economy !== 'undefined' ? Economy : null,
   };
 
   let activeTab = 'profile';

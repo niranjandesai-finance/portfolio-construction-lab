@@ -10,7 +10,7 @@ Light, finance-terminal UI in vanilla HTML/CSS/JS + [Chart.js](https://www.chart
 
 ---
 
-## The eight modules
+## The ten modules
 
 | # | Module | What it does |
 |---|---|---|
@@ -22,6 +22,8 @@ Light, finance-terminal UI in vanilla HTML/CSS/JS + [Chart.js](https://www.chart
 | 06 | **Rebalancing** | Daily weight drift on real prices: **buy-and-hold vs tolerance bands** (absolute pp or relative %, monitored daily/weekly/monthly) **vs calendar rebalancing**, net of transaction costs, with turnover, drift and risk comparisons. |
 | 07 | **Goals** | Client-side **Monte Carlo**: 5,000 lognormal monthly paths, moment-matched to the client portfolio's μ and σ. Inputs are a lump sum plus a stepped-up SIP against an inflation-adjusted target. Outputs are the probability of success, a fan chart, success probability by year, and the **exact SIP needed for a chosen confidence level**. |
 | 08 | **Markets** | A broad, free "mini terminal" for Indian and global markets, independent of the client state: Nifty 50 / Sensex / Bank Nifty / India VIX and 12 sector indices (with a chart), a searchable, sortable 100-stock NSE table (Nifty 50 + Nifty Next 50) with top gainers/losers, RBI policy rates (repo, SDF, MSF, bank rate, CRR, SLR) and the G-sec/T-bill yield curve, INR exchange rates (USD/EUR/GBP/JPY), gold/silver/crude (with an indicative INR conversion), US 10-year yield and 8 global equity indices, Aswath Damodaran's India country risk premium / total equity risk premium / US implied ERP, India CPI inflation and GDP growth (YoY), and a 30-item market-news feed from four outlets. Every figure shows its own source and "as of" time, and a block that fails to refresh is shown **stale** (last good value) rather than blank or silently wrong — see the "Sources & freshness" panel at the bottom of the tab. |
+| 09 | **Sectors** | NSE sector performance for 8 sectors (Banks, IT, Pharma, FMCG, Auto, Metals, Energy, Infra): returns over 1w/1m/3m/6m/1y, relative strength vs. Nifty 50, 1-month momentum and a **sector-rotation map** (Leading/Weakening/Lagging/Improving quadrants). A deep dive on 3 large caps per sector shows revenue/earnings growth, free cash flow, ROE, trailing P/E, PEG, a **CAPM-based WACC estimate** (formula and every assumption disclosed), 50-/200-day moving averages, RSI(14) and MACD(12,26,9) — the last three computed server-side from 2 years of daily closes. |
+| 10 | **Economy** | India vs. 13 other economies (US, China, Japan, Germany, UK, France, Brazil, South Africa, Indonesia, South Korea, Australia, Canada, Mexico) on GDP growth, CPI inflation, unemployment and a central-bank policy-rate proxy: India's latest-value tiles, up to 20 years of history per indicator, a pick-up-to-4-countries comparison chart, and a 14-country heatmap. World Bank first, IMF World Economic Outlook only where World Bank has no observation for that country/indicator. |
 
 Every module reads the same client state, so changing one questionnaire answer re-flows through the allocation, risk numbers, attribution, rebalancing and goal probability.
 
@@ -122,6 +124,22 @@ The Markets tab runs on a separate, independent pipeline (`pipeline/markets.py`)
 
 Like the main pipeline, every block in `markets.py` fails independently: if one source is down, that block falls back to its last successfully fetched value (shown with a **stale** chip and the error that caused it), and the rest of the page keeps refreshing normally. The whole run only fails if every single block fails at once.
 
+## Sectors & Economy tabs — data sources & setup
+
+Two more standalone pipelines, same stale-fallback design, same schedule pattern (their own GitHub Actions, `update-sectors.yml` and `update-economy.yml`):
+
+| Tab | Block | Source | Key needed? |
+|---|---|---|---|
+| Sectors | Sector indices, stock prices/history | Yahoo Finance's public chart endpoint | No |
+| Sectors | Stock fundamentals (growth, FCF, ROE, debt, beta, P/E, PEG, market cap) | Yahoo Finance's `quoteSummary` endpoint — uses the standard public crumb handshake (no account, no key) | No |
+| Sectors | WACC inputs (risk-free rate, India ERP) | This repo's own `docs/data/markets-data.json` (RBI G-sec yield, Damodaran ERP), with a documented constant fallback | No |
+| Economy | GDP growth, CPI inflation, unemployment | World Bank's REST API, with IMF World Economic Outlook (DataMapper) filling any country/indicator World Bank has no observation for | No |
+| Economy | Central-bank policy-rate proxy | FRED (OECD `IRSTCI01` series) | **Yes — `FRED_API_KEY`** (same key as the Markets tab) |
+
+No new secret is needed beyond `FRED_API_KEY`, already covered above. Without it, the Economy tab's policy-rate indicator alone shows "stale"/unavailable — GDP growth, CPI inflation, unemployment and the whole Sectors tab are unaffected.
+
+WACC on the Sectors tab is a CAPM-based estimate computed in the pipeline, not a reported figure: cost of equity is the India risk-free rate plus beta times Damodaran's India equity risk premium; cost of debt is the risk-free rate plus a flat, documented 150bp credit-spread assumption, after-tax at India's 25.17% effective corporate rate (the Section 115BAA concessional regime most large listed companies use). The exact formula and every assumption are shown in the tab's "Formulas & assumptions" panel — for banks, Yahoo's reported "total debt" includes customer deposits, so WACC there is indicative only.
+
 ## Running locally
 
 ```bash
@@ -130,6 +148,8 @@ python pipeline/build_data.py          # refresh docs/data/ (exits non-zero if a
 
 pip install -r pipeline/markets_requirements.txt
 python pipeline/markets.py             # refresh docs/data/markets-data.{json,js} (FRED_API_KEY optional)
+python pipeline/sectors.py             # refresh docs/data/sectors-data.{json,js}
+python pipeline/economy.py             # refresh docs/data/economy-data.{json,js} (FRED_API_KEY optional)
 
 python -m http.server 8080 --directory docs
 # open http://localhost:8080
