@@ -32,6 +32,7 @@
     performance: typeof Performance !== 'undefined' ? Performance : null,
     rebalance: typeof Rebalance !== 'undefined' ? Rebalance : null,
     goals: typeof Goals !== 'undefined' ? Goals : null,
+    markets: typeof Markets !== 'undefined' ? Markets : null,
   };
 
   let activeTab = 'profile';

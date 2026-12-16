@@ -6,11 +6,11 @@ It combines investment-analysis theory (N-asset Markowitz optimization, the effi
 
 **Live:** https://nnd1106.github.io/portfolio-construction-lab/
 
-Dark, finance-terminal UI in vanilla HTML/CSS/JS + [Chart.js](https://www.chartjs.org/). No framework, no build step, no backend, and **no API keys anywhere**: market data is fetched server-side by a scheduled GitHub Action and shipped as a static data file.
+Light, finance-terminal UI in vanilla HTML/CSS/JS + [Chart.js](https://www.chartjs.org/). No framework, no build step, no backend, and **no API key is ever used in the browser**: all market data is fetched server-side by scheduled GitHub Actions and shipped as static data files.
 
 ---
 
-## The seven modules
+## The eight modules
 
 | # | Module | What it does |
 |---|---|---|
@@ -21,6 +21,7 @@ Dark, finance-terminal UI in vanilla HTML/CSS/JS + [Chart.js](https://www.chartj
 | 05 | **Performance** | **Sharpe, Sortino, Treynor, Jensen's α, beta, tracking error, information ratio** vs the Nifty 50, plus a **Brinson-Fachler attribution** (allocation / selection / interaction) against a 50/30/10/10 policy benchmark, linked across months with Carino smoothing so the effects sum exactly to the active return. |
 | 06 | **Rebalancing** | Daily weight drift on real prices: **buy-and-hold vs tolerance bands** (absolute pp or relative %, monitored daily/weekly/monthly) **vs calendar rebalancing**, net of transaction costs, with turnover, drift and risk comparisons. |
 | 07 | **Goals** | Client-side **Monte Carlo**: 5,000 lognormal monthly paths, moment-matched to the client portfolio's μ and σ. Inputs are a lump sum plus a stepped-up SIP against an inflation-adjusted target. Outputs are the probability of success, a fan chart, success probability by year, and the **exact SIP needed for a chosen confidence level**. |
+| 08 | **Markets** | A broad, free "mini terminal" for Indian and global markets, independent of the client state: Nifty 50 / Sensex / Bank Nifty / India VIX and 12 sector indices (with a chart), a searchable, sortable 100-stock NSE table (Nifty 50 + Nifty Next 50) with top gainers/losers, RBI policy rates (repo, SDF, MSF, bank rate, CRR, SLR) and the G-sec/T-bill yield curve, INR exchange rates (USD/EUR/GBP/JPY), gold/silver/crude (with an indicative INR conversion), US 10-year yield and 8 global equity indices, Aswath Damodaran's India country risk premium / total equity risk premium / US implied ERP, India CPI inflation and GDP growth (YoY), and a 30-item market-news feed from four outlets. Every figure shows its own source and "as of" time, and a block that fails to refresh is shown **stale** (last good value) rather than blank or silently wrong — see the "Sources & freshness" panel at the bottom of the tab. |
 
 Every module reads the same client state, so changing one questionnaire answer re-flows through the allocation, risk numbers, attribution, rebalancing and goal probability.
 
@@ -104,11 +105,32 @@ These are stated in the UI next to the numbers they affect:
 
 ---
 
+## Markets tab — data sources & setup
+
+The Markets tab runs on a separate, independent pipeline (`pipeline/markets.py`), refreshed by its own scheduled GitHub Action (`.github/workflows/update-markets.yml`) — about every 15 minutes during NSE hours (9:00 AM–3:45 PM IST, weekdays) and hourly otherwise, mirroring the pattern used for the daily portfolio refresh above. Every source is free and keyless except one (FRED, which is also free and instant):
+
+| Block | Source | Key needed? |
+|---|---|---|
+| Nifty 50 / Sensex / Bank Nifty / VIX, sector indices, NSE stock quotes, FX, commodities, global indices, US 10Y | Yahoo Finance's public chart endpoint (`query1/query2.finance.yahoo.com`), called directly via `requests` — no auth, no account | No |
+| NSE stock universe (symbol list) | NSE's own published archive CSVs (`archives.nseindia.com`), **not** NSE's bot-protected live API | No |
+| RBI policy rates, G-sec/T-bill yields | RBI's official National Summary Data Page | No |
+| Damodaran India risk premiums | Aswath Damodaran's NYU Stern data pages | No |
+| India CPI inflation (YoY), India GDP growth (YoY) | FRED (Federal Reserve Bank of St. Louis) | **Yes — `FRED_API_KEY`** |
+| Market news | RSS feeds (Economic Times, Moneycontrol, Livemint, Business Standard) | No |
+
+**To enable India CPI/GDP:** sign up for a free, instant API key at [fred.stlouisfed.org/docs/api/api_key.html](https://fred.stlouisfed.org/docs/api/api_key.html), then add it as a GitHub Actions repository secret named **`FRED_API_KEY`** (Settings → Secrets and variables → Actions → New repository secret). Nothing else needs a key. Without it, the tab still works — the CPI/GDP cards simply show "needs FRED_API_KEY" until the secret is added.
+
+Like the main pipeline, every block in `markets.py` fails independently: if one source is down, that block falls back to its last successfully fetched value (shown with a **stale** chip and the error that caused it), and the rest of the page keeps refreshing normally. The whole run only fails if every single block fails at once.
+
 ## Running locally
 
 ```bash
 pip install -r pipeline/requirements.txt
 python pipeline/build_data.py          # refresh docs/data/ (exits non-zero if a gate fails)
+
+pip install -r pipeline/markets_requirements.txt
+python pipeline/markets.py             # refresh docs/data/markets-data.{json,js} (FRED_API_KEY optional)
+
 python -m http.server 8080 --directory docs
 # open http://localhost:8080
 ```
@@ -117,4 +139,4 @@ The page also works when `docs/index.html` is opened directly from disk, because
 
 ## Stack
 
-Python (yfinance, pandas, NumPy, SciPy) in GitHub Actions · vanilla HTML/CSS/JS + Chart.js 4 on GitHub Pages · no frameworks, no bundler, no backend, no API keys.
+Python (yfinance, pandas, NumPy, SciPy; plus requests, BeautifulSoup and feedparser for the Markets pipeline) in GitHub Actions · vanilla HTML/CSS/JS + Chart.js 4 on GitHub Pages · no frameworks, no bundler, no backend, and no API key is ever sent to or used by the browser — the one optional key (FRED, for India CPI/GDP) lives only as a GitHub Actions secret, server-side.

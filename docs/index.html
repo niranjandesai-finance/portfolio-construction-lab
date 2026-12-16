@@ -76,6 +76,7 @@
   <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-performance" id="tab-performance" data-tab="performance">05 · Performance</button>
   <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-rebalance" id="tab-rebalance" data-tab="rebalance">06 · Rebalancing</button>
   <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-goals" id="tab-goals" data-tab="goals">07 · Goals</button>
+  <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-markets" id="tab-markets" data-tab="markets">08 · Markets</button>
 </nav>
 
 <main id="main-content">
@@ -773,6 +774,95 @@
     </details>
   </section>
 
+  <!-- ============ 08 MARKETS ============ -->
+  <section class="tab-panel" id="panel-markets" role="tabpanel" aria-labelledby="tab-markets" hidden>
+    <p class="section-intro">
+      A broad, free snapshot of Indian and global markets · benchmarks, sector indices, NSE stock quotes, RBI policy
+      rates, G-sec/T-bill yields, currencies, commodities, Aswath Damodaran's India risk premiums, macro data and
+      headlines. Refreshed by a scheduled pipeline (about every 15 minutes in NSE hours, slower outside). Every
+      figure carries its own source and "as of" time · see <a href="#mkt2-sources-detail">Sources &amp; freshness</a> below.
+    </p>
+
+    <div class="mkt2-updated" id="mkt2-updated"></div>
+
+    <div class="snapshot-bar" id="mkt2-snapshot"></div>
+
+    <h2 class="block-title">Sector Indices</h2>
+    <p class="block-sub" id="mkt2-sectors-note"></p>
+    <div class="chart-wrap short"><canvas id="chart-mkt2-sectors" role="img" aria-label="Sector index performance"></canvas></div>
+
+    <h2 class="block-title">NSE Stocks</h2>
+    <p class="block-sub" id="mkt2-stocks-note"></p>
+    <div class="card">
+      <h2 class="card-title">Search &amp; Quotes</h2>
+      <input type="search" class="text-input" id="mkt2-search" placeholder="Search by symbol or company name…" aria-label="Search stocks" style="margin-bottom:14px" />
+      <div class="table-scroll"><table class="data-table sortable" id="mkt2-stock-table"></table></div>
+      <p class="legend-note" id="mkt2-stock-count"></p>
+    </div>
+
+    <div class="chart-row two-col" style="margin-top:16px">
+      <div class="card">
+        <h2 class="card-title">Top Gainers</h2>
+        <div class="table-scroll"><table class="data-table" id="mkt2-gainers"></table></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Top Losers</h2>
+        <div class="table-scroll"><table class="data-table" id="mkt2-losers"></table></div>
+      </div>
+    </div>
+
+    <div class="chart-row two-col" style="margin-top:16px">
+      <div class="card">
+        <h2 class="card-title">RBI Policy Rates &amp; Reserve Ratios</h2>
+        <div class="stat-row" id="mkt2-rbi"></div>
+        <p class="legend-note" id="mkt2-rbi-note"></p>
+      </div>
+      <div class="card">
+        <h2 class="card-title">G-Sec &amp; T-Bill Yields</h2>
+        <div class="table-scroll"><table class="data-table" id="mkt2-gsec"></table></div>
+        <p class="legend-note" id="mkt2-gsec-note"></p>
+      </div>
+    </div>
+
+    <div class="chart-row two-col" style="margin-top:16px">
+      <div class="card">
+        <h2 class="card-title">INR Exchange Rates</h2>
+        <div class="stat-row" id="mkt2-fx"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Commodities</h2>
+        <div class="stat-row" id="mkt2-commod"></div>
+        <p class="legend-note" id="mkt2-commod-note"></p>
+      </div>
+    </div>
+
+    <h2 class="block-title">Global Markets</h2>
+    <p class="block-sub">US 10-Year Treasury yield plus the world's major equity benchmarks, for context on what is driving FII flows into/out of India.</p>
+    <div class="stat-row" id="mkt2-global"></div>
+
+    <div class="chart-row two-col" style="margin-top:16px">
+      <div class="card">
+        <h2 class="card-title">Damodaran · India Risk Premiums</h2>
+        <div id="mkt2-damodaran"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">India Macro</h2>
+        <div class="stat-row" id="mkt2-macro"></div>
+      </div>
+    </div>
+
+    <h2 class="block-title">Market News</h2>
+    <div class="card">
+      <ul class="note-list" id="mkt2-news"></ul>
+    </div>
+
+    <details class="method" id="mkt2-sources-detail">
+      <summary>Sources &amp; freshness</summary>
+      <ul id="mkt2-sources"></ul>
+      <p class="legend-note">A section marked <strong>stale</strong> shows the last value this pipeline fetched successfully, not a live number · the page never silently blanks a figure or quietly shows wrong data as current.</p>
+    </details>
+  </section>
+
 </main>
 
 <footer class="footer-note">
@@ -811,6 +901,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.1/dist/chartjs-chart-financial.min.js"></script>
 <script src="data/portfolio-data.js"></script>
+<script src="data/markets-data.js"></script>
 <script src="assets/js/utils.js"></script>
 <script src="assets/js/state.js"></script>
 <script src="assets/js/profile.js"></script>
@@ -820,6 +911,7 @@
 <script src="assets/js/performance.js"></script>
 <script src="assets/js/rebalance.js"></script>
 <script src="assets/js/goals.js"></script>
+<script src="assets/js/markets-tab.js"></script>
 <script src="assets/js/proposal.js"></script>
 <script src="assets/js/explain.js"></script>
 <script src="assets/js/main.js"></script>

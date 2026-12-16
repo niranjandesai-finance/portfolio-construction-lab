@@ -1288,6 +1288,30 @@ body.proposal-open { overflow: hidden; }
 .kpi-strip { grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); }
 @media (max-width: 1180px) { .kpi-tile { padding: 11px 13px; } .kpi-tile .kpi-value { font-size: 17px; } }
 
+/* =====================================================================
+ * Markets tab (08) — broad free market terminal
+ * ===================================================================== */
+.mkt2-updated {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-size: 12px; color: var(--text-muted); font-family: var(--mono);
+  margin: -6px 0 16px;
+}
+.mkt2-updated .status-chip { font-size: 11px; padding: 2px 8px; }
+
+table.data-table td.sym { text-align: left; }
+table.data-table td.sym b { display: block; color: var(--text-primary); font-family: var(--font); font-size: 12px; }
+table.data-table td.sym span { display: block; color: var(--text-muted); font-size: 12px; }
+
+.mkt2-news-item { display: flex; flex-direction: column; gap: 2px; }
+.mkt2-news-item a { color: var(--text-primary); text-decoration: none; }
+.mkt2-news-item a:hover { color: var(--accent-cyan); }
+.mkt2-news-meta { font-size: 12px; color: var(--text-muted); font-family: var(--mono); }
+
+.mkt2-erp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.mkt2-erp-grid .stat-box { margin: 0; }
+
+#mkt2-search { max-width: 420px; }
+
 /* ---------- Market Data: stock picker for the drill-down ---------- */
 .drill-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border-soft); }
 .drill-toolbar .seg { width: auto; }
